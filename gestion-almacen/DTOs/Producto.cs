@@ -1,6 +1,6 @@
 ﻿namespace gestion_almacen.DTOs
 {
-    public class Producto
+    public class ProductoDTO
     {
         public int Id { get; set; }
         public string Nombre { get; set; }

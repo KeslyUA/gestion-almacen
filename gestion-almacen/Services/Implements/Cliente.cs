@@ -24,14 +24,30 @@ namespace gestion_almacen.Services.Implements
             using (var coneccion = this._db.conexion())
             {
 
-                var resultado = await coneccion.QueryFirstOrDefaultAsync<ClienteDTO>("ListarClienteId", new { Id = id }, commandType: CommandType.StoredProcedure);
+                var resultado = await coneccion.QueryFirstOrDefaultAsync<ClienteModel>("ListarClienteId", new { Id = id }, commandType: CommandType.StoredProcedure);
 
-                    return resultado;
+
+
+                if (resultado != null)
+                {
+                    return new ClienteDTO
+                    {
+                        Id = resultado.Id,
+                        Nombre = resultado.Nombre,
+                        Celular = resultado.Celular,
+                        Gmail = resultado.Gmail,
+                        Ruc = resultado.Ruc,
+                        Direccion = resultado.Direccion
+                    };
+                }
+                return null;
+
+                
             }
 
         }
 
-        public async Task<ClienteDTO> GuardarCliente(ClienteDTO cliente)
+        public async Task<ClienteDTO> GuardarCliente(ClienteModel cliente)
         {
             using (var coneccion = this._db.conexion())
             {
@@ -45,15 +61,28 @@ namespace gestion_almacen.Services.Implements
                     cliente.Direccion,
                 };
 
-                await coneccion.ExecuteAsync("InsertarCliente", parametro, commandType: CommandType.StoredProcedure);
+                var resultado = await coneccion.ExecuteAsync("InsertarCliente", parametro, commandType: CommandType.StoredProcedure);
 
-                return cliente;
+
+                if (resultado != null)
+                {
+                    return new ClienteDTO
+                    {
+                        Id = cliente.Id,
+                        Nombre = cliente.Nombre,
+                        Celular = cliente.Celular,
+                        Gmail = cliente.Gmail,
+                        Ruc = cliente.Ruc,
+                        Direccion = cliente.Direccion
+                    };
+                }
+                return null;
             }
 
 
         }
 
-        public async Task<ClienteDTO> ActualizarCliente(int id ,ClienteDTO cliente)
+        public async Task<ClienteDTO> ActualizarCliente(int id ,ClienteModel cliente)
         {
             using (var coneccion = this._db.conexion())
             {
@@ -70,14 +99,36 @@ namespace gestion_almacen.Services.Implements
 
                 var resultado = await coneccion.ExecuteAsync("ActualizarCliente",parametro , commandType: CommandType.StoredProcedure);
 
-                if(resultado == 0)
+                if(resultado != 0)
                 {
-                    return null;
-                }
+                    return new ClienteDTO
+                    {
+                        Id = cliente.Id,
+                        Nombre = cliente.Nombre,
+                        Celular = cliente.Celular,
+                        Gmail = cliente.Gmail,
+                        Ruc = cliente.Ruc,
+                        Direccion = cliente.Direccion
 
-                return cliente;
+                    };
+                }
+                return null;
+                
             }
 
+
+        }
+
+        public async Task<bool> EliminarCliente(int id)
+        {
+            using (var coneccion = _db.conexion())
+            {
+                var resultado = await coneccion.ExecuteAsync("EliminarCliente",new { Id = id },commandType:CommandType.StoredProcedure);
+
+                return resultado < 0 ? false : true;
+                
+
+            }
 
         }
     }

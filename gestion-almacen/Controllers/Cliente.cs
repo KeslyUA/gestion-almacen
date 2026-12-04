@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using System.Transactions;
 using gestion_almacen.Services.Implements;
 using gestion_almacen.DTOs;
+using gestion_almacen.Models;
+
 
 namespace gestion_almacen.Controllers
 {
@@ -30,7 +32,7 @@ namespace gestion_almacen.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> GuardarCliente(ClienteDTO cliente)
+        public async Task<IActionResult> GuardarCliente(ClienteModel cliente)
         {
             var respuesta = await clienteService.GuardarCliente(cliente);
 
@@ -43,7 +45,7 @@ namespace gestion_almacen.Controllers
         }
 
         [HttpPut]
-        public async Task<IActionResult> ActualizarCliente(int id ,ClienteDTO cliente)
+        public async Task<IActionResult> ActualizarCliente(int id ,ClienteModel cliente)
         {
             var respuesta = await clienteService.ActualizarCliente(id, cliente);
 
@@ -52,6 +54,19 @@ namespace gestion_almacen.Controllers
                 return NotFound(new {mensaje="error al actualizar cliente"});
             }
 
+            return Ok(respuesta);
+
+        }
+
+        [HttpDelete]
+        public async Task<IActionResult> EliminarCliente(int id)
+        {
+            var respuesta = await clienteService.EliminarCliente(id);
+
+            if (respuesta == false)
+            {
+                return NotFound(new { mensaje = "Error al eliminar cliente" });
+            }
             return Ok(respuesta);
 
         }

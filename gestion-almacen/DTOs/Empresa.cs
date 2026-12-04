@@ -1,11 +1,11 @@
 ﻿namespace gestion_almacen.DTOs
 {
-    public class Empresa
+    public class EmpresaDTO
     {
         public int Id { get; set; }
         public string Nombre { get; set; }
-        public int Ruc { get; set; }
+        public string Ruc { get; set; }
         public string Gmail { get; set; }
-        public int Celular { get; set; }
+        public string Celular { get; set; }
     }
 }

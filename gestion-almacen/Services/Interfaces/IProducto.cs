@@ -1,13 +1,14 @@
 ﻿using gestion_almacen.DTOs;
+using gestion_almacen.Models;
 
 namespace gestion_almacen.Services.Interfaces
 
 {
     public interface IProducto
     {
-        Task<List<Producto>> ListaProducto();
-        Task<Producto> GuardarProducto(Producto producto);
-        Task<bool> ActualizarProducto( Producto producto);
+        Task<List<ProductoDTO>> ListaProducto();
+        Task<ProductoDTO> GuardarProducto(ProductoModel producto);
+        Task<bool> ActualizarProducto( ProductoModel producto);
         Task<bool> BorrarProducto(int id);
     }
 }
