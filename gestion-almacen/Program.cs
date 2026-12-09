@@ -1,5 +1,6 @@
 using gestion_almacen.Data;
 using gestion_almacen.Services.Implements;
+using gestion_almacen.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,7 @@ builder.Services.AddControllers();
 builder.Services.AddScoped<DapperDbContext>();
 builder.Services.AddScoped<ClienteService>();
 builder.Services.AddScoped<EmpresaService>();
+builder.Services.AddScoped<IProducto, ProductoService>();
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();

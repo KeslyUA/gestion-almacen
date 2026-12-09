@@ -8,7 +8,7 @@ namespace gestion_almacen.Services.Interfaces
     {
         Task<List<ProductoDTO>> ListaProducto();
         Task<ProductoDTO> GuardarProducto(ProductoModel producto);
-        Task<bool> ActualizarProducto( ProductoModel producto);
+        Task<bool> ActualizarProducto( int id, ProductoModel producto);
         Task<bool> BorrarProducto(int id);
     }
 }

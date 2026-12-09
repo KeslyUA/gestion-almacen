@@ -50,7 +50,7 @@ namespace gestion_almacen.Services.Implements
                 };
                 var respuesta = await coneccion.ExecuteAsync("GuardarEmpresa", parametro, commandType: CommandType.StoredProcedure);
 
-                if(respuesta != 0)
+                if(respuesta > 0)
                 {
                     return new EmpresaDTO
                     {
@@ -79,11 +79,11 @@ namespace gestion_almacen.Services.Implements
                 };
                 var respuesta = await coneccion.ExecuteAsync("ActualizarEmpresa", parametro, commandType: CommandType.StoredProcedure);
 
-                if (respuesta != 0) 
+                if (respuesta > 0) 
                 {
                     return new EmpresaDTO
                     {
-                        Id = empresa.Id,
+                        Id = id,
                         Nombre = empresa.Nombre,
                         Ruc = empresa.Ruc,
                         Gmail = empresa.Gmail,

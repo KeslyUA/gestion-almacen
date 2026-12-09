@@ -23,7 +23,7 @@ namespace gestion_almacen.Controllers
 
             if (respuesta == null) 
             {
-                return NotFound(new { mensaje = "Error,empresa no existe" });
+                return NotFound(new { mensaje = $"Error,empresa id={id} no existe" });
             }
             return Ok(respuesta);
         }
@@ -35,7 +35,7 @@ namespace gestion_almacen.Controllers
 
             if(respuesta == null)
             {
-                return NotFound(new {mensaje="Error al guardar empresa"});
+                return NotFound(new {mensaje= "Error al guardar empresa"});
             }
             return Ok(respuesta);
         }
@@ -47,7 +47,7 @@ namespace gestion_almacen.Controllers
 
             if (respuesta == null)
             {
-                return NotFound(new { mensaje = "Error al actualizar empresa" });
+                return NotFound(new { mensaje = $"Error al actualizar empresa id={id}" });
             }
             return Ok(respuesta);
         }
