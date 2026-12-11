@@ -9,9 +9,10 @@ var builder = WebApplication.CreateBuilder(args);
 // configuracion
 builder.Services.AddControllers();
 builder.Services.AddScoped<DapperDbContext>();
-builder.Services.AddScoped<ClienteService>();
+builder.Services.AddScoped<IUsuario,UsuarioService>();
 builder.Services.AddScoped<EmpresaService>();
 builder.Services.AddScoped<IProducto, ProductoService>();
+builder.Services.AddScoped<IAuth, AuthService>();
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
