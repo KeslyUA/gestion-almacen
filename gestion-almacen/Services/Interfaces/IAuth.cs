@@ -4,6 +4,6 @@ namespace gestion_almacen.Services.Interfaces
 {
     public interface IAuth
     {
-        Task<bool> login(UsuarioDTO usuario);
+        Task<bool> login(LoginDTO usuario);
     }
 }

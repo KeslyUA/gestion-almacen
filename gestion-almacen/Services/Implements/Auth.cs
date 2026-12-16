@@ -16,15 +16,15 @@ namespace gestion_almacen.Services.Implements
             dapper = _dapper;
 
         }
-        public async Task<bool> login(UsuarioDTO usuario)
+        public async Task<bool> login(LoginDTO usuario)
         {
             using(var connexion = dapper.conexion())
             {
                 var parametro = new
                 {
-                    gmail = usuario.Gmail
+                    gmail = usuario.Correo
                 };
-                var respuesta = await connexion.QueryFirstOrDefaultAsync<UsuarioDTO>("Autentificacion", parametro, commandType: CommandType.StoredProcedure);
+                var respuesta = await connexion.QueryFirstOrDefaultAsync<LoginDTO>("Autentificacion", parametro, commandType: CommandType.StoredProcedure);
 
                 if(respuesta == null || !BCrypt.Net.BCrypt.Verify(usuario.Contrasena ,respuesta.Contrasena))
                 {

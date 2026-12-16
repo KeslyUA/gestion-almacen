@@ -15,11 +15,11 @@ namespace gestion_almacen.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Login(UsuarioDTO usuario)
+        public async Task<IActionResult> Login(LoginDTO usuario)
         {
             var respuesta = await auth.login(usuario);
 
-            if(respuesta == null)
+            if(respuesta == false)
             {
                 return NotFound(new { mensaje = "Error de autentificacion" });
             }
